@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Task Manager</title>
+    <style>
+        .completed .task-title {
+            text-decoration: line-through;
+        }
+
+        .deadline-status {
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
     <h1>Student Task Manager</h1>
@@ -18,6 +27,7 @@
             required
         >
 
+        <label for="taskDeadline">Due date</label>
         <input type="date" id="taskDeadline">
 
         <button type="submit">Add Task</button>
@@ -34,20 +44,73 @@
 
         let tasks = [];
 
+        function updateDeadlineStatuses() {
+            const today = new Date();
+            const todayDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+
+            taskList.querySelectorAll("li").forEach(function(listItem) {
+                const deadline = listItem.querySelector("time");
+                const status = listItem.querySelector(".deadline-status");
+
+                if (!deadline || listItem.classList.contains("completed")) {
+                    status.textContent = "";
+                    return;
+                }
+
+                const daysUntilDue = (Date.parse(deadline.dateTime) - todayDate) / 86400000;
+
+                if (daysUntilDue < 0) {
+                    status.textContent = " (Overdue)";
+                } else if (daysUntilDue === 0) {
+                    status.textContent = " (Due today)";
+                } else if (daysUntilDue <= 7) {
+                    status.textContent = ` (Due soon: ${daysUntilDue} ${daysUntilDue === 1 ? "day" : "days"})`;
+                } else {
+                    status.textContent = "";
+                }
+            });
+        }
+
         function displayTasks() {
             taskList.innerHTML = "";
 
             tasks.forEach(function(task) {
                 const listItem = document.createElement("li");
+                listItem.classList.toggle("completed", Boolean(task.completed));
 
-                listItem.textContent = task.title;
+                const completion = document.createElement("input");
+                completion.type = "checkbox";
+                completion.checked = Boolean(task.completed);
+
+                const titleText = document.createElement("span");
+                titleText.className = "task-title";
+                titleText.textContent = task.title;
+
+                const label = document.createElement("label");
+                label.append(completion, " ", titleText);
+                listItem.appendChild(label);
 
                 if (task.deadline) {
-                    listItem.textContent += " - Deadline: " + task.deadline;
+                    const deadline = document.createElement("time");
+                    deadline.dateTime = task.deadline;
+                    deadline.textContent = task.deadline;
+                    listItem.append(" - Deadline: ", deadline);
                 }
+
+                const status = document.createElement("span");
+                status.className = "deadline-status";
+                listItem.appendChild(status);
+
+                completion.addEventListener("change", function() {
+                    task.completed = completion.checked;
+                    listItem.classList.toggle("completed", task.completed);
+                    updateDeadlineStatuses();
+                });
 
                 taskList.appendChild(listItem);
             });
+
+            updateDeadlineStatuses();
         }
 
         taskForm.addEventListener("submit", function(event) {
@@ -62,12 +125,15 @@
 
             tasks.push({
                 title: title,
-                deadline: taskDeadline.value
+                deadline: taskDeadline.value,
+                completed: false
             });
 
             displayTasks();
             taskForm.reset();
         });
+
+        setInterval(updateDeadlineStatuses, 60000);
     </script>
 </body>
 </html>
