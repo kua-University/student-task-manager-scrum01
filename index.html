@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,7 +29,26 @@
     <script>
         const taskForm = document.getElementById("taskForm");
         const taskTitle = document.getElementById("taskTitle");
+        const taskDeadline = document.getElementById("taskDeadline");
         const taskList = document.getElementById("taskList");
+
+        let tasks = [];
+
+        function displayTasks() {
+            taskList.innerHTML = "";
+
+            tasks.forEach(function(task) {
+                const listItem = document.createElement("li");
+
+                listItem.textContent = task.title;
+
+                if (task.deadline) {
+                    listItem.textContent += " - Deadline: " + task.deadline;
+                }
+
+                taskList.appendChild(listItem);
+            });
+        }
 
         taskForm.addEventListener("submit", function(event) {
             event.preventDefault();
@@ -42,10 +60,12 @@
                 return;
             }
 
-            const task = document.createElement("li");
-            task.textContent = title;
+            tasks.push({
+                title: title,
+                deadline: taskDeadline.value
+            });
 
-            taskList.appendChild(task);
+            displayTasks();
             taskForm.reset();
         });
     </script>
