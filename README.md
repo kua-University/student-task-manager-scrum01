@@ -1,7 +1,6 @@
 To build a simple application that helps university students organize academic tasks, manage assignment deadlines, and track their progress.
 
 ## Scrum Team
-## Scrum Team
 
 | Accountability / Team | Member | GitHub username |
 |---|---|---|
