@@ -7,7 +7,7 @@ To build a simple application that helps university students organize academic t
 | Product Owner | [Amanuel Tedilah]| [@Amanu-Ted] |
 | Scrum Master | [Basleel Wondimagegn] | [@bython17] |
 | Development Team 1 | [Amanuel Yohannes] | [@Amanuelyohannes-03] |
-| Development Team 1 | [Biruk Alemseged] | [@bakihindu325-source |
+| Development Team 1 | [Biruk Alemseged] | [@bakihindu325-source] |
 | Development Team 2 | [Ebisa Hussein] | [@eba-hub] |
 
 ### Product Owner
