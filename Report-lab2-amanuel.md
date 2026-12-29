@@ -1,54 +1,37 @@
-# Software Engineering Laboratory Group Report
+# Software Engineering Laboratory Report
 
 * **Title:** Summary of Challenges Encountered During Laboratory Exercises
 * **Course:** Introduction to Software Engineering 
-
-### Group Members
-
-| No. | Student Name | Student ID |
-| :--- | :--- | :--- |
-| 1 | Amanuel Yohannes | ETS... |
-| 2 | [Member 2 Name] | ETS... |
-| 3 | [Member 3 Name] | ETS... |
-| 4 | [Member 4 Name] | ETS... |
-| 5 | [Member 5 Name] | ETS... |
+* **Student Name:** Amanuel Yohannes
+* **Student ID:** ETS0156/18
+* **Section:** A
 
 ---
 
 ## 1. Introduction
 
-The laboratory exercises provided practical experience with software engineering tools, version control systems, GitHub, software development processes, UML diagrams, and Agile methodology. Throughout the exercises, we worked on creating and managing a GitHub repository, preparing project documentation, designing diagrams, and organizing tasks using an Agile project board.
+This report summarizes the practical work and challenges I faced during the Software Engineering lab exercises. The labs focused on version control with Git and GitHub, setting up development tools, drawing UML diagrams with Mermaid, and organizing tasks using an Agile board.
 
 ---
 
 ## 2. Challenges Encountered
 
-During the completion of the laboratory exercises, our group encountered several challenges:
-
-* **Git and GitHub Configuration:** Understanding repository creation, branches, commits, pulling, and pushing changes was initially challenging. We also experienced authentication and permission issues when attempting to access the university repository.
-
-* **Using GitHub Codespaces:** Working with the terminal through a web browser on an Android tablet was difficult, particularly when executing commands, navigating directories, and managing project files.
-
-* **Repository Management:** Managing files between our personal GitHub repository and the university repository required careful attention to file locations, repository permissions, and correct uploading procedures.
-
-* **UML Diagram Design:** Understanding how to represent system requirements using Use Case, Class, and Activity diagrams required careful analysis of system components, relationships, and workflows.
-
-* **Software Engineering Tools:** Learning how different software engineering tools support project planning, development, testing, and collaboration required practical exploration.
-
-* **Agile Methodology:** Organizing project activities into a product backlog, prioritizing tasks, and managing sprint progress using a project board required an understanding of Agile principles.
-
-* **README and Mermaid Formatting:** Preparing Markdown documentation and ensuring that Mermaid diagrams displayed correctly on GitHub required attention to syntax and formatting.
+* **Git and GitHub Setup:** Learning how to create repositories, switch branches, stage files, and push commits took some practice. I also ran into authentication and permission errors when trying to connect to the class repository.
+* **Working on an Android Tablet:** Using GitHub Codespaces and running terminal commands through a mobile browser was difficult, especially when navigating folders, editing files, and dealing with slow or interrupted connections.
+* **File and Folder Organization:** Keeping files in the right directories between my personal repository and the assignment folder required careful checking before pushing changes.
+* **UML and Mermaid Formatting:** Writing clean Mermaid syntax so that Use Case, Class, and Activity diagrams rendered properly on the `README.md` page—instead of showing raw code—took trial and error.
+* **Tools and Agile Board:** Configuring tools like ESLint from the terminal and breaking down project tasks into a backlog and sprint board required learning new workflows.
 
 ---
 
 ## 3. Solutions and Lessons Learned
 
-We addressed these challenges through practical experimentation, reviewing instructions, correcting errors, and using GitHub's web interface when terminal operations became difficult. We also learned how to authenticate GitHub CLI, manage repository files, create UML diagrams, prepare project documentation, and organize tasks using an Agile board.
+I solved these issues by practicing terminal commands step by step, authenticating via GitHub CLI, and using GitHub’s web editor directly whenever the tablet terminal became slow or hard to use. Testing Markdown changes directly on GitHub also helped me fix syntax errors quickly.
 
-These exercises improved our understanding of version control, software engineering tools, project organization, documentation, and collaborative development practices.
+Through these labs, I gained practical experience managing repositories, fixing code and formatting issues, and organizing software tasks properly.
 
 ---
 
 ## 4. Conclusion
 
-Overall, the laboratory exercises provided valuable practical knowledge beyond theoretical classroom learning. Although we encountered technical and organizational challenges, completing the activities strengthened our confidence in using GitHub and applying fundamental software engineering concepts. The experience also improved our problem-solving skills and prepared us for more advanced software development projects.
+Despite the technical issues with terminal commands and mobile browser limits, completing these exercises gave me hands-on confidence with GitHub, documentation, and basic software engineering workflows.
